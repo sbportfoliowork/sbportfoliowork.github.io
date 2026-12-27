@@ -1107,6 +1107,17 @@
         display: grid;
       }
 
+      .site-header {
+        backdrop-filter: none !important;
+        -webkit-backdrop-filter: none !important;
+        position: fixed !important;
+        width: 100%;
+      }
+
+      main {
+        margin-top: 64px;
+      }
+
       .nav-links {
         position: fixed;
         z-index: 21;
@@ -1115,6 +1126,11 @@
         bottom: 0;
         left: auto;
         width: min(84vw, 340px);
+        height: 100vh;
+        height: 100dvh;
+        max-height: 100dvh;
+        overflow-y: auto;
+        overscroll-behavior: contain;
         display: flex;
         flex-direction: column;
         align-items: stretch;
@@ -1140,6 +1156,12 @@
         visibility: visible;
         transform: translateX(0);
         height: 100vh;
+        height: 100dvh;
+      }
+
+      body {
+        backdrop-filter: none !important;
+        -webkit-backdrop-filter: none !important;
       }
 
       .nav-links.open li {
