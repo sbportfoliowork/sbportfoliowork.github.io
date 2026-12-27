@@ -1657,6 +1657,56 @@ body { background: #f4f8fb; color: #102d3e; }
   .about-tags span, .about-strength, .about-link { transition: none !important; }
 }
 
+
+/* Technology-separated project sections */
+.project-category { margin-top: 54px; }
+.project-category:first-of-type { margin-top: 0; }
+.project-category-heading {
+  display: flex; align-items: flex-end; justify-content: space-between;
+  gap: 20px; margin-bottom: 22px; padding-bottom: 17px;
+  border-bottom: 1px solid var(--line, #dce8ee);
+}
+.project-category-kicker {
+  display: inline-flex; align-items: center; gap: 8px;
+  margin-bottom: 7px; color: #078f92; font-size: .7rem;
+  font-weight: 700; letter-spacing: .1em; text-transform: uppercase;
+}
+.project-category-heading h3 {
+  margin: 0; color: #102d3e; font-family: "Manrope", sans-serif;
+  font-size: clamp(1.35rem, 2.4vw, 1.8rem); font-weight: 750;
+  letter-spacing: -.035em; line-height: 1.25;
+}
+.project-category-heading p { margin: 6px 0 0; color: #647d8b; font-size: .84rem; }
+.project-category-count {
+  flex: 0 0 auto; padding: 6px 11px; border: 1px solid #cde8e5;
+  border-radius: 999px; color: #087f83; background: #e8f8f5;
+  font-size: .7rem; font-weight: 700;
+}
+.project-category .projects-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+@media (max-width: 900px) {
+  .project-category .projects-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 720px) {
+  .project-category { margin-top: 42px; }
+  .project-category-heading { align-items: flex-start; }
+  .project-category-count { margin-top: 4px; }
+  .project-category .projects-grid { grid-template-columns: 1fr; }
+}
+
+
+.project-category-nav {
+  display: flex; flex-wrap: wrap; gap: 10px; margin: 0 0 36px;
+}
+.project-category-nav a {
+  display: inline-flex; align-items: center; gap: 8px; padding: 9px 14px;
+  border: 1px solid #cfe4e8; border-radius: 999px; color: #315b68;
+  background: rgba(255,255,255,.78); font-size: .78rem; font-weight: 650;
+  transition: color .2s ease, border-color .2s ease, background .2s ease, transform .2s ease;
+}
+.project-category-nav a:hover {
+  color: #063b45; border-color: #68d6cb; background: #e1faf4; transform: translateY(-2px);
+}
+
 </style>
   </head>
   <body>
@@ -1840,20 +1890,20 @@ body { background: #f4f8fb; color: #102d3e; }
           </div>
           <div class="skills-grid">
             <article class="skill-group" data-aos="fade-up">
-              <h3><i class="fa-solid fa-code" aria-hidden="true"></i> Core front-end &amp; UI</h3>
-              <div class="skill-pills"><span>HTML5</span><span>CSS3</span><span>JavaScript ES6+</span><span>Tailwind CSS</span><span>Bootstrap</span><span>jQuery</span><span>Responsive layouts</span><span>Cross-browser compatibility</span></div>
+              <h3><i class="fa-brands fa-html5" aria-hidden="true"></i> HTML, CSS &amp; UI Development</h3>
+              <div class="skill-pills"><span>HTML5</span><span>CSS3</span><span>JavaScript ES6+</span><span>jQuery</span><span>Tailwind CSS</span><span>Bootstrap</span><span>Responsive layouts</span><span>Cross-browser compatibility</span><span>Figma / PSD / XD to HTML</span></div>
             </article>
             <article class="skill-group" data-aos="fade-up" data-aos-delay="80">
-              <h3><i class="fa-solid fa-file-code" aria-hidden="true"></i> Design-to-code &amp; CMS</h3>
-              <div class="skill-pills"><span>Figma to HTML/CSS</span><span>PSD / Adobe XD to HTML</span><span>WordPress</span><span>Custom themes</span><span>ACF</span><span>Custom Post Types</span><span>Taxonomies</span><span>Ultimate Member</span><span>Elementor</span></div>
+              <h3><i class="fa-brands fa-wordpress" aria-hidden="true"></i> WordPress Development</h3>
+              <div class="skill-pills"><span>WordPress</span><span>Custom themes</span><span>ACF</span><span>Custom Post Types</span><span>Taxonomies</span><span>Ultimate Member</span><span>Elementor</span><span>Contact Form 7</span></div>
             </article>
             <article class="skill-group" data-aos="fade-up" data-aos-delay="160">
-              <h3><i class="fa-brands fa-react" aria-hidden="true"></i> React.js portfolio projects</h3>
-              <div class="skill-pills"><span>React.js</span><span>JSX &amp; components</span><span>React Hooks</span><span>Vite</span></div>
+              <h3><i class="fa-brands fa-react" aria-hidden="true"></i> React.js Development</h3>
+              <div class="skill-pills"><span>React.js</span><span>JSX</span><span>Reusable components</span><span>Props &amp; state</span><span>React Hooks</span><span>Vite</span><span>React Router</span></div>
             </article>
             <article class="skill-group" data-aos="fade-up" data-aos-delay="240">
-              <h3><i class="fa-solid fa-laptop-code" aria-hidden="true"></i> Development workflow</h3>
-              <div class="skill-pills"><span>Git</span><span>VS Code</span><span>Pixel-accurate implementation</span><span>Accessible markup</span></div>
+              <h3><i class="fa-solid fa-laptop-code" aria-hidden="true"></i> Development Workflow</h3>
+              <div class="skill-pills"><span>Git</span><span>GitHub</span><span>VS Code</span><span>Pixel-accurate implementation</span><span>Accessible markup</span><span>Browser DevTools</span></div>
             </article>
           </div>
         </div>
@@ -1864,121 +1914,161 @@ body { background: #f4f8fb; color: #102d3e; }
           <div class="projects-header" data-aos="fade-up">
             <div class="section-heading">
               <span class="eyebrow">Selected work</span>
-              <h2 class="section-title">A few things I’ve built.</h2>
-              <p class="section-intro">A mix of client work and hands-on projects, including WordPress development, React.js interfaces and responsive website implementation.</p>
+              <h2 class="section-title">Projects by technology</h2>
+              <p class="section-intro">Explore my work by development area. WordPress client work, React.js applications and HTML/CSS website projects are shown in separate groups for easy navigation.</p>
             </div>
           </div>
 
-          <div class="projects-grid">
-            <article class="project-card" data-aos="fade-up">
-              <div class="project-image" data-fallback="Spice Garden"><img src="images/primebitefoods.png" alt="Spice Garden restaurant React project preview" loading="lazy"></div>
-              <div class="project-content">
-                <div class="project-meta"><span>WordPress Client Project</span><span>01</span></div>
-                <h3>Prime Bite Foods &amp; Beverage</h3>
-                <p>Client website featuring a dynamic food menu, categorized content and distributor information, with member login access for pricing.</p>
-                <div class="skill-pills project-skills"><span>WordPress</span><span>ACF</span><span>Custom Post Types</span><span>Taxonomies</span><span>Ultimate Member</span></div>
-                <a class="project-link" href="https://primebitefoods.com/" target="_blank" rel="noopener noreferrer">Visit live website <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i></a>
-              </div>
-            </article>
+          <div class="project-category-nav" aria-label="Project categories">
+            <a href="#wordpress-projects"><i class="fa-brands fa-wordpress" aria-hidden="true"></i> WordPress</a>
+            <a href="#react-projects"><i class="fa-brands fa-react" aria-hidden="true"></i> React.js</a>
+            <a href="#html-projects"><i class="fa-brands fa-html5" aria-hidden="true"></i> HTML &amp; CSS</a>
+          </div>
 
-            <article class="project-card" data-aos="fade-up">
-              <div class="project-image" data-fallback="Spice Garden"><img src="images/06.png" alt="Spice Garden restaurant React project preview" loading="lazy"></div>
-              <div class="project-content">
-                <div class="project-meta"><span>React.js Project</span><span>02</span></div>
-                <h3>Spice Garden</h3>
-                <p>Restaurant web app concept with interactive menu browsing and modular React UI components.</p>
-                <div class="skill-pills project-skills"><span>React.js</span><span>CSS3</span><span>Component UI</span></div>
-                <a class="project-link" href="https://sbportfoliowork.github.io/spice-garden/" target="_blank" rel="noopener noreferrer">View live project <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i></a>
+          <div class="project-category" id="wordpress-projects">
+            <div class="project-category-heading" data-aos="fade-up">
+              <div>
+                <span class="project-category-kicker"><i class="fa-brands fa-wordpress" aria-hidden="true"></i> CMS &amp; Client Work</span>
+                <h3>WordPress Projects</h3>
+                <p>Business websites and custom WordPress functionality.</p>
               </div>
-            </article>
+              <span class="project-category-count">01 Project</span>
+            </div>
+            <div class="projects-grid">
+              <article class="project-card" data-aos="fade-up">
+                <div class="project-image" data-fallback="Prime Bite Foods"><img src="images/primebitefoods.png" alt="Prime Bite Foods and Beverage WordPress website preview" loading="lazy"></div>
+                <div class="project-content">
+                  <div class="project-meta"><span>WordPress Client Project</span><span>01</span></div>
+                  <h3>Prime Bite Foods &amp; Beverage</h3>
+                  <p>Client website featuring a dynamic food menu, categorized content and distributor information, with member login access for pricing.</p>
+                  <div class="skill-pills project-skills"><span>WordPress</span><span>ACF</span><span>Custom Post Types</span><span>Taxonomies</span><span>Ultimate Member</span></div>
+                  <a class="project-link" href="https://primebitefoods.com/" target="_blank" rel="noopener noreferrer">Visit live website <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i></a>
+                </div>
+              </article>
+            </div>
+          </div>
 
-            <article class="project-card" data-aos="fade-up" data-aos-delay="60">
-              <div class="project-image" data-fallback="SR Appliance"><img src="images/04.png" alt="SR Appliance React project preview" loading="lazy"></div>
-              <div class="project-content">
-                <div class="project-meta"><span>React.js Project</span><span>03</span></div>
-                <h3>SR Appliance — React App</h3>
-                <p>Home appliance service interface with structured service listings and reusable components.</p>
-                <div class="skill-pills project-skills"><span>React.js</span><span>Vite</span><span>Responsive UI</span></div>
-                <a class="project-link" href="https://sbportfoliowork.github.io/my-app/" target="_blank" rel="noopener noreferrer">View live project <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i></a>
+          <div class="project-category" id="react-projects">
+            <div class="project-category-heading" data-aos="fade-up">
+              <div>
+                <span class="project-category-kicker"><i class="fa-brands fa-react" aria-hidden="true"></i> Component-Based UI</span>
+                <h3>React.js Projects</h3>
+                <p>Interactive interfaces and reusable React components.</p>
               </div>
-            </article>
+              <span class="project-category-count">02 Projects</span>
+            </div>
+            <div class="projects-grid">
+              <article class="project-card" data-aos="fade-up">
+                <div class="project-image" data-fallback="Spice Garden"><img src="images/06.png" alt="Spice Garden React restaurant project preview" loading="lazy"></div>
+                <div class="project-content">
+                  <div class="project-meta"><span>React.js Project</span><span>01</span></div>
+                  <h3>Spice Garden</h3>
+                  <p>Restaurant web app concept with interactive menu browsing and modular React UI components.</p>
+                  <div class="skill-pills project-skills"><span>React.js</span><span>CSS3</span><span>Component UI</span></div>
+                  <a class="project-link" href="https://sbportfoliowork.github.io/spice-garden/" target="_blank" rel="noopener noreferrer">View live project <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i></a>
+                </div>
+              </article>
 
-            <article class="project-card" data-aos="fade-up" data-aos-delay="120">
-              <div class="project-image" data-fallback="Insightful SG"><img src="images/insightfulsg.png" alt="Insightful SG website preview" loading="lazy"></div>
-              <div class="project-content">
-                <div class="project-meta"><span>HTML Project</span><span>04</span></div>
-                <h3>Insightful SG</h3>
-                <p>Content-focused website for financial, accounting, tax and compliance services.</p>
-                <div class="skill-pills project-skills"><span>HTML5</span><span>CSS3</span><span>jQuery</span><span>Slick</span><span>AOS</span></div>
-                <a class="project-link" href="https://insightfulsg.com/" target="_blank" rel="noopener noreferrer">Visit website <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i></a>
-              </div>
-            </article>
+              <article class="project-card" data-aos="fade-up" data-aos-delay="60">
+                <div class="project-image" data-fallback="SR Appliance"><img src="images/04.png" alt="SR Appliance React project preview" loading="lazy"></div>
+                <div class="project-content">
+                  <div class="project-meta"><span>React.js Project</span><span>02</span></div>
+                  <h3>SR Appliance — React App</h3>
+                  <p>Home appliance service interface with structured service listings and reusable components.</p>
+                  <div class="skill-pills project-skills"><span>React.js</span><span>Vite</span><span>Responsive UI</span></div>
+                  <a class="project-link" href="https://sbportfoliowork.github.io/my-app/" target="_blank" rel="noopener noreferrer">View live project <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i></a>
+                </div>
+              </article>
+            </div>
+          </div>
 
-            <article class="project-card" data-aos="fade-up">
-              <div class="project-image" data-fallback="AromaCafé"><img src="images/aromacafe.png" alt="AromaCafé website preview" loading="lazy"></div>
-              <div class="project-content">
-                <div class="project-meta"><span>HTML Project</span><span>05</span></div>
-                <h3>AromaCafé</h3>
-                <p>Responsive café concept with menu details, brand storytelling and mobile navigation.</p>
-                <div class="skill-pills project-skills"><span>HTML5</span><span>Tailwind CSS</span><span>jQuery</span><span>Slick</span></div>
-                <a class="project-link" href="https://sbportfoliowork.github.io/aromacafe/" target="_blank" rel="noopener noreferrer">View live project <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i></a>
+          <div class="project-category" id="html-projects">
+            <div class="project-category-heading" data-aos="fade-up">
+              <div>
+                <span class="project-category-kicker"><i class="fa-brands fa-html5" aria-hidden="true"></i> Responsive Website Builds</span>
+                <h3>HTML, CSS &amp; JavaScript Projects</h3>
+                <p>Responsive websites built from design concepts and front-end layouts.</p>
               </div>
-            </article>
+              <span class="project-category-count">07 Projects</span>
+            </div>
+            <div class="projects-grid">
+              <article class="project-card" data-aos="fade-up">
+                <div class="project-image" data-fallback="Insightful SG"><img src="images/insightfulsg.png" alt="Insightful SG website preview" loading="lazy"></div>
+                <div class="project-content">
+                  <div class="project-meta"><span>HTML Project</span><span>01</span></div>
+                  <h3>Insightful SG</h3>
+                  <p>Content-focused website for financial, accounting, tax and compliance services.</p>
+                  <div class="skill-pills project-skills"><span>HTML5</span><span>CSS3</span><span>jQuery</span><span>Slick</span><span>AOS</span></div>
+                  <a class="project-link" href="https://insightfulsg.com/" target="_blank" rel="noopener noreferrer">Visit website <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i></a>
+                </div>
+              </article>
 
-            <article class="project-card" data-aos="fade-up" data-aos-delay="60">
-              <div class="project-image" data-fallback="IDEAL Hospital"><img src="images/idealhospital.png" alt="IDEAL Hospital website preview" loading="lazy"></div>
-              <div class="project-content">
-                <div class="project-meta"><span>HTML Project</span><span>06</span></div>
-                <h3>IDEAL Hospital</h3>
-                <p>Healthcare website concept presenting medical departments and patient services.</p>
-                <div class="skill-pills project-skills"><span>HTML5</span><span>Tailwind CSS</span><span>JavaScript</span><span>Flatpickr</span></div>
-                <a class="project-link" href="https://sbportfoliowork.github.io/idealhospital/" target="_blank" rel="noopener noreferrer">View live project <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i></a>
-              </div>
-            </article>
+              <article class="project-card" data-aos="fade-up" data-aos-delay="60">
+                <div class="project-image" data-fallback="AromaCafé"><img src="images/aromacafe.png" alt="AromaCafé website preview" loading="lazy"></div>
+                <div class="project-content">
+                  <div class="project-meta"><span>HTML Project</span><span>02</span></div>
+                  <h3>AromaCafé</h3>
+                  <p>Responsive café concept with menu details, brand storytelling and mobile navigation.</p>
+                  <div class="skill-pills project-skills"><span>HTML5</span><span>Tailwind CSS</span><span>jQuery</span><span>Slick</span></div>
+                  <a class="project-link" href="https://sbportfoliowork.github.io/aromacafe/" target="_blank" rel="noopener noreferrer">View live project <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i></a>
+                </div>
+              </article>
 
-            <article class="project-card" data-aos="fade-up" data-aos-delay="120">
-              <div class="project-image" data-fallback="SP College"><img src="images/05.png" alt="SP College website preview" loading="lazy"></div>
-              <div class="project-content">
-                <div class="project-meta"><span>HTML Project</span><span>07</span></div>
-                <h3>SP College</h3>
-                <p>College website concept with academic programs, faculty profiles and news.</p>
-                <div class="skill-pills project-skills"><span>HTML5</span><span>CSS3</span><span>Bootstrap</span><span>jQuery</span></div>
-                <a class="project-link" href="https://sbportfoliowork.github.io/sp-college/" target="_blank" rel="noopener noreferrer">View live project <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i></a>
-              </div>
-            </article>
+              <article class="project-card" data-aos="fade-up" data-aos-delay="120">
+                <div class="project-image" data-fallback="IDEAL Hospital"><img src="images/idealhospital.png" alt="IDEAL Hospital website preview" loading="lazy"></div>
+                <div class="project-content">
+                  <div class="project-meta"><span>HTML Project</span><span>03</span></div>
+                  <h3>IDEAL Hospital</h3>
+                  <p>Healthcare website concept presenting medical departments and patient services.</p>
+                  <div class="skill-pills project-skills"><span>HTML5</span><span>Tailwind CSS</span><span>JavaScript</span><span>Flatpickr</span></div>
+                  <a class="project-link" href="https://sbportfoliowork.github.io/idealhospital/" target="_blank" rel="noopener noreferrer">View live project <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i></a>
+                </div>
+              </article>
 
-            <article class="project-card" data-aos="fade-up">
-              <div class="project-image" data-fallback="Cards Never Lie"><img src="images/07.png" alt="Cards Never Lie website preview" loading="lazy"></div>
-              <div class="project-content">
-                <div class="project-meta"><span>HTML Project</span><span>08</span></div>
-                <h3>Cards Never Lie (TAR)</h3>
-                <p>Editorial and membership concept with structured content and visual hierarchy.</p>
-                <div class="skill-pills project-skills"><span>HTML5</span><span>CSS3</span><span>Bootstrap</span><span>jQuery</span><span>AOS</span></div>
-                <a class="project-link" href="https://sbportfoliowork.github.io/cards-never-lie/" target="_blank" rel="noopener noreferrer">View live project <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i></a>
-              </div>
-            </article>
+              <article class="project-card" data-aos="fade-up">
+                <div class="project-image" data-fallback="SP College"><img src="images/05.png" alt="SP College website preview" loading="lazy"></div>
+                <div class="project-content">
+                  <div class="project-meta"><span>HTML Project</span><span>04</span></div>
+                  <h3>SP College</h3>
+                  <p>College website concept with academic programs, faculty profiles and news.</p>
+                  <div class="skill-pills project-skills"><span>HTML5</span><span>CSS3</span><span>Bootstrap</span><span>jQuery</span></div>
+                  <a class="project-link" href="https://sbportfoliowork.github.io/sp-college/" target="_blank" rel="noopener noreferrer">View live project <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i></a>
+                </div>
+              </article>
 
-            <article class="project-card" data-aos="fade-up" data-aos-delay="60">
-              <div class="project-image" data-fallback="SR Textiles"><img src="images/08.png" alt="SR Textiles website preview" loading="lazy"></div>
-              <div class="project-content">
-                <div class="project-meta"><span>HTML Project</span><span>09</span></div>
-                <h3>SR Textiles</h3>
-                <p>Manufacturing website concept for product catalogs and export capabilities.</p>
-                <div class="skill-pills project-skills"><span>HTML5</span><span>CSS3</span><span>Bootstrap</span><span>jQuery</span></div>
-                <a class="project-link" href="https://sbportfoliowork.github.io/sr-textiles/" target="_blank" rel="noopener noreferrer">View live project <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i></a>
-              </div>
-            </article>
+              <article class="project-card" data-aos="fade-up" data-aos-delay="60">
+                <div class="project-image" data-fallback="Cards Never Lie"><img src="images/07.png" alt="Cards Never Lie website preview" loading="lazy"></div>
+                <div class="project-content">
+                  <div class="project-meta"><span>HTML Project</span><span>05</span></div>
+                  <h3>Cards Never Lie (TAR)</h3>
+                  <p>Editorial and membership concept with structured content and visual hierarchy.</p>
+                  <div class="skill-pills project-skills"><span>HTML5</span><span>CSS3</span><span>Bootstrap</span><span>jQuery</span><span>AOS</span></div>
+                  <a class="project-link" href="https://sbportfoliowork.github.io/cards-never-lie/" target="_blank" rel="noopener noreferrer">View live project <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i></a>
+                </div>
+              </article>
 
-            <article class="project-card" data-aos="fade-up" data-aos-delay="120">
-              <div class="project-image" data-fallback="SR Appliance Care"><img src="images/04.png" alt="SR Appliance Care website preview" loading="lazy"></div>
-              <div class="project-content">
-                <div class="project-meta"><span>HTML Project</span><span>10</span></div>
-                <h3>SR Appliance Care</h3>
-                <p>Multi-page appliance repair website template with services, FAQs and inquiries.</p>
-                <div class="skill-pills project-skills"><span>HTML5</span><span>CSS3</span><span>Bootstrap</span><span>jQuery</span></div>
-                <a class="project-link" href="https://sbportfoliowork.github.io/sr_appliance/" target="_blank" rel="noopener noreferrer">View live project <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i></a>
-              </div>
-            </article>
+              <article class="project-card" data-aos="fade-up" data-aos-delay="120">
+                <div class="project-image" data-fallback="SR Textiles"><img src="images/08.png" alt="SR Textiles website preview" loading="lazy"></div>
+                <div class="project-content">
+                  <div class="project-meta"><span>HTML Project</span><span>06</span></div>
+                  <h3>SR Textiles</h3>
+                  <p>Manufacturing website concept for product catalogs and export capabilities.</p>
+                  <div class="skill-pills project-skills"><span>HTML5</span><span>CSS3</span><span>Bootstrap</span><span>jQuery</span></div>
+                  <a class="project-link" href="https://sbportfoliowork.github.io/sr-textiles/" target="_blank" rel="noopener noreferrer">View live project <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i></a>
+                </div>
+              </article>
+
+              <article class="project-card" data-aos="fade-up" data-aos-delay="60">
+                <div class="project-image" data-fallback="SR Appliance Care"><img src="images/04.png" alt="SR Appliance Care website preview" loading="lazy"></div>
+                <div class="project-content">
+                  <div class="project-meta"><span>HTML Project</span><span>07</span></div>
+                  <h3>SR Appliance Care</h3>
+                  <p>Multi-page appliance repair website template with services, FAQs and inquiries.</p>
+                  <div class="skill-pills project-skills"><span>HTML5</span><span>CSS3</span><span>Bootstrap</span><span>jQuery</span></div>
+                  <a class="project-link" href="https://sbportfoliowork.github.io/sr_appliance/" target="_blank" rel="noopener noreferrer">View live project <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i></a>
+                </div>
+              </article>
+            </div>
           </div>
         </div>
       </section>
