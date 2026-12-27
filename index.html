@@ -979,7 +979,6 @@
         .nav-links.open {
           visibility: visible;
           transform: translateX(0);
-          height: 100vh;
         }
 
         .nav-links.open li {
@@ -1706,6 +1705,75 @@ body { background: #f4f8fb; color: #102d3e; }
 }
 .project-category-nav a:hover {
   color: #063b45; border-color: #68d6cb; background: #e1faf4; transform: translateY(-2px);
+}
+
+
+
+/* Mobile overflow safeguards: keep the document within the viewport */
+html,
+body {
+  max-width: 100%;
+  overflow-x: clip;
+}
+
+img,
+video,
+iframe {
+  max-width: 100%;
+}
+
+@media (max-width: 760px) {
+  main,
+  main section,
+  .container,
+  .nav-shell,
+  .hero-grid,
+  .about-layout,
+  .contact-grid,
+  .project-category,
+  .projects-grid,
+  .skills-grid {
+    min-width: 0;
+    max-width: 100%;
+  }
+
+  .hero-grid > *,
+  .about-layout > *,
+  .contact-grid > *,
+  .projects-grid > *,
+  .skills-grid > * {
+    min-width: 0;
+  }
+
+  .project-category-heading {
+    flex-wrap: wrap;
+    gap: 10px 16px;
+  }
+
+  .project-category-heading > div {
+    min-width: 0;
+    max-width: 100%;
+  }
+
+  .project-category-nav {
+    max-width: 100%;
+    flex-wrap: wrap;
+  }
+
+  .about-title,
+  .hero h1,
+  .section-title,
+  .project-card,
+  .skill-group {
+    overflow-wrap: anywhere;
+  }
+
+  .contact-details,
+  .contact-details a,
+  .footer-links {
+    min-width: 0;
+    overflow-wrap: anywhere;
+  }
 }
 
 </style>
